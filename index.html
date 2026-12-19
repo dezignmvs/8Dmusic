@@ -1608,8 +1608,8 @@
     </header>
 
     <!-- Hidden File Inputs -->
-    <input type="file" id="fileInput" accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg" multiple hidden />
-    <input type="file" id="folderInput" accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg" webkitdirectory multiple hidden />
+    <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac" multiple hidden />
+    <input type="file" id="folderInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac" webkitdirectory multiple hidden />
 
     <!-- Main 3-Column Workspace -->
     <main class="main-container">
@@ -3025,7 +3025,14 @@
       // File & Folder Upload
       el.uploadFilesBtn.addEventListener('click', () => el.fileInput.click());
       el.dropzone.addEventListener('click', () => el.fileInput.click());
-      el.uploadFolderBtn.addEventListener('click', () => el.folderInput.click());
+      el.uploadFolderBtn.addEventListener('click', () => {
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
+        if (isMobile) {
+          el.fileInput.click();
+        } else {
+          el.folderInput.click();
+        }
+      });
 
       el.fileInput.addEventListener('change', (e) => {
         addFilesToPlaylist(e.target.files);
@@ -3317,6 +3324,15 @@
 
       async function requestMusicFolderAccess() {
         closePermissionModal();
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
+
+        // On mobile (Android/iOS), Scoped Storage blocks selecting root Music/Download folders ("Can't use this folder").
+        // Use the native multi-file audio picker instead so users can select all songs cleanly.
+        if (isMobile) {
+          el.fileInput.click();
+          return;
+        }
+
         if ('showDirectoryPicker' in window) {
           try {
             const dirHandle = await window.showDirectoryPicker({ mode: 'read' });
@@ -3331,7 +3347,7 @@
             if (err && err.name === 'AbortError') return;
           }
         }
-        // Fallback for mobile browsers (iOS Safari / Android Chrome without showDirectoryPicker)
+
         const testInput = document.createElement('input');
         if ('webkitdirectory' in testInput) {
           el.folderInput.click();
