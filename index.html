@@ -3026,12 +3026,7 @@
       el.uploadFilesBtn.addEventListener('click', () => el.fileInput.click());
       el.dropzone.addEventListener('click', () => el.fileInput.click());
       el.uploadFolderBtn.addEventListener('click', () => {
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
-        if (isMobile) {
-          el.fileInput.click();
-        } else {
-          el.folderInput.click();
-        }
+        requestMusicFolderAccess();
       });
 
       el.fileInput.addEventListener('change', (e) => {
@@ -3324,14 +3319,6 @@
 
       async function requestMusicFolderAccess() {
         closePermissionModal();
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
-
-        // On mobile (Android/iOS), Scoped Storage blocks selecting root Music/Download folders ("Can't use this folder").
-        // Use the native multi-file audio picker instead so users can select all songs cleanly.
-        if (isMobile) {
-          el.fileInput.click();
-          return;
-        }
 
         if ('showDirectoryPicker' in window) {
           try {
