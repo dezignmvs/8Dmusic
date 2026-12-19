@@ -1,0 +1,25 @@
+{
+  "name": "ORBIT 8D — Spatial Audio Player",
+  "short_name": "ORBIT 8D",
+  "description": "Minimal 8D spatial audio player with offline local library support.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F6F7",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
